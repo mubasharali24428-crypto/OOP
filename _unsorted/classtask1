@@ -1,0 +1,76 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+struct SensorReading
+{
+    int sensorID;
+    float temperature;
+    float humidity;
+    string timestamp;
+};
+
+int main()
+{
+    SensorReading s[3];
+
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "Enter data for Sensor Reading " << i + 1 << ":" << endl;
+        cout << "Sensor ID: ";
+        cin >> s[i].sensorID;
+        cout << "Temperature: ";
+        cin >> s[i].temperature;
+        cout << "Humidity: ";
+        cin >> s[i].humidity;
+        cin.ignore();
+        cout << "Timestamp: ";
+        getline(cin, s[i].timestamp);
+        cout << endl;
+    }
+
+    ofstream fout("sensor_log.txt");
+
+    if (fout.is_open())
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            fout << "--- Sensor Reading " << i + 1 << " ---" << endl;
+            fout << "Sensor ID : " << s[i].sensorID << endl;
+            fout << "Temperature : " << s[i].temperature << " C" << endl;
+            fout << "Humidity : " << s[i].humidity << " %" << endl;
+            fout << "Timestamp : " << s[i].timestamp << endl;
+        }
+
+        fout.close();
+        cout << "File \"sensor_log.txt\" created successfully." << endl;
+    }
+    else
+    {
+        cout << "File could not be created." << endl;
+        return 1;
+    }
+
+    ifstream fin("sensor_log.txt");
+    string line;
+
+    if (fin.is_open())
+    {
+        cout << endl;
+        cout << "Reading file contents:" << endl;
+
+        while (getline(fin, line))
+        {
+            cout << line << endl;
+        }
+
+        fin.close();
+    }
+    else
+    {
+        cout << "File could not be opened." << endl;
+    }
+
+    return 0;
+}
